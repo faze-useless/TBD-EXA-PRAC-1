@@ -1,0 +1,472 @@
+MySQL Shell 8.0.45
+
+Copyright (c) 2016, 2026, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+MySQL Error 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 8
+Server version: 8.0.45 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > use tbd_exa1
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tables
+                                         -> ;
++--------------------+
+| Tables_in_tbd_exa1 |
++--------------------+
+| asignatura         |
+| aula               |
+| colegio            |
+| curso              |
+| libro              |
+| prestamo           |
+| profesor           |
++--------------------+
+7 rows in set (0.0086 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table editorial(
+                                         -> id int not null auto_increment key, nombre varchar(50));
+Query OK, 0 rows affected (0.0275 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into editorial(nombre) values("Graó"), ("Técnicas Rubio"), ("Prentice Hall"), ("Temas de Hoy");
+Query OK, 4 rows affected (0.0183 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from libro
+                                         -> ;
++----+---------------------------------------------+----------------+
+| id | nombre                                      | editorial      |
++----+---------------------------------------------+----------------+
+|  1 | Aprender y enseñar en educacion infantil    | Graó           |
+|  2 | Preescolar Rubio.N56                        | Técnicas Rubio |
+|  3 | Educacion Infantil N9                       | Prentice Hall  |
+|  4 | Saber educar: guía para padres y profesores | Temas de Hoy   |
++----+---------------------------------------------+----------------+
+4 rows in set (0.0099 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > alter table libro change editorial id_editorial int not null;
+ERROR: 1366 (HY000): Incorrect integer value: 'Graó' for column 'id_editorial' at row 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > delete * from libro;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '* from libro' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > drop table libro;
+Query OK, 0 rows affected (0.0195 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro(id int not null auto_increment key, nombre varchar(50) not null, id_editorial int not null);
+Query OK, 0 rows affected (0.0226 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into libro(nombre, editorial) values("Aprender y enseñar en educacion infantil", 1), ("Preescolar Rubio.N56", 2), ("Educacion Infantil N9", 3), ("Saber educar: guía para padres y profesores", 4);
+ERROR: 1054 (42S22): Unknown column 'editorial' in 'field list'
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into libro(nombre, id_editorial) values("Aprender y enseñar en educacion infantil", 1), ("Preescolar Rubio.N56", 2), ("Educacion Infantil N9", 3), ("Saber educar: guía para padres y profesores", 4);
+Query OK, 4 rows affected (0.0096 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from libro;
++----+---------------------------------------------+--------------+
+| id | nombre                                      | id_editorial |
++----+---------------------------------------------+--------------+
+|  1 | Aprender y enseñar en educacion infantil    |            1 |
+|  2 | Preescolar Rubio.N56                        |            2 |
+|  3 | Educacion Infantil N9                       |            3 |
+|  4 | Saber educar: guía para padres y profesores |            4 |
++----+---------------------------------------------+--------------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from editorial;
++----+----------------+
+| id | nombre         |
++----+----------------+
+|  1 | Graó           |
+|  2 | Técnicas Rubio |
+|  3 | Prentice Hall  |
+|  4 | Temas de Hoy   |
++----+----------------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from prestamo;
++----+-------------+---------------+---------+----------+----------+------------+
+| id | id_profesor | id_asignatura | id_aula | id_curso | id_libro | fecha      |
++----+-------------+---------------+---------+----------+----------+------------+
+|  1 |           1 |             1 |       1 |        1 |        1 | 2010-09-09 |
+|  2 |           1 |             2 |       1 |        1 |        2 | 2010-05-05 |
+|  3 |           1 |             3 |       1 |        1 |        1 | 2010-05-05 |
+|  4 |           2 |             4 |       2 |        1 |        3 | 2010-05-06 |
+|  5 |           2 |             3 |       2 |        1 |        1 | 2010-05-06 |
++----+-------------+---------------+---------+----------+----------+------------+
+5 rows in set (0.0036 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from profesor;
++----+------------------+
+| id | nombre           |
++----+------------------+
+|  1 | Juan Pérez       |
+|  2 | Alicia García    |
+|  3 | Andrés Fernández |
+|  4 | Juan Méndez      |
++----+------------------+
+4 rows in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from asignatura;
++----+-----------------------------------------+
+| id | nombre                                  |
++----+-----------------------------------------+
+|  1 | Pensamiento Lógico                      |
+|  2 | Escritura                               |
+|  3 | Pensamiento numérico                    |
+|  4 | Pensamiento espacial, temporal y causal |
+|  5 | Ingles                                  |
++----+-----------------------------------------+
+5 rows in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from aula;
++----+--------+------------+
+| id | nombre | id_colegio |
++----+--------+------------+
+|  1 | 1.A01  |          1 |
+|  2 | 1.B01  |          1 |
+|  3 | 2.B01  |          2 |
++----+--------+------------+
+3 rows in set (0.0027 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from curso;
++----+-------+
+| id | grado |
++----+-------+
+|  1 |     1 |
+|  2 |     2 |
++----+-------+
+2 rows in set (0.0025 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from libro;
++----+---------------------------------------------+--------------+
+| id | nombre                                      | id_editorial |
++----+---------------------------------------------+--------------+
+|  1 | Aprender y enseñar en educacion infantil    |            1 |
+|  2 | Preescolar Rubio.N56                        |            2 |
+|  3 | Educacion Infantil N9                       |            3 |
+|  4 | Saber educar: guía para padres y profesores |            4 |
++----+---------------------------------------------+--------------+
+4 rows in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from prestamo;
++----+-------------+---------------+---------+----------+----------+------------+
+| id | id_profesor | id_asignatura | id_aula | id_curso | id_libro | fecha      |
++----+-------------+---------------+---------+----------+----------+------------+
+|  1 |           1 |             1 |       1 |        1 |        1 | 2010-09-09 |
+|  2 |           1 |             2 |       1 |        1 |        2 | 2010-05-05 |
+|  3 |           1 |             3 |       1 |        1 |        1 | 2010-05-05 |
+|  4 |           2 |             4 |       2 |        1 |        3 | 2010-05-06 |
+|  5 |           2 |             3 |       2 |        1 |        1 | 2010-05-06 |
++----+-------------+---------------+---------+----------+----------+------------+
+5 rows in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fech^C value(3, 2, )
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fech^C value(3, 2, 1, 2, 4, "2010-09-09");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '^C value(3, 2, 1, 2, 4, "2010-09-09")' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fecha) value(3, 2, 1, 2, 4, "2010-09-09");
+Query OK, 1 row affected (0.0094 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fecha) value(3, 5, 1, 2, 4, "2010-05-05");
+Query OK, 1 row affected (0.0106 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fecha) value(4, 3, 3, 1, 4, "2010-18-12");
+ERROR: 1292 (22007): Incorrect date value: '2010-18-12' for column 'fecha' at row 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fecha) value(4, 3, 3, 1, 4, "2010-12-18");
+Query OK, 1 row affected (0.0026 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > insert into prestamo (id_profesor, id_asignatura, id_aula, id_curso, id_libro, fecha) value(4, 3, 3, 1, 1, "2010-05-06");
+Query OK, 1 row affected (0.0093 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from prestamo;
++----+-------------+---------------+---------+----------+----------+------------+
+| id | id_profesor | id_asignatura | id_aula | id_curso | id_libro | fecha      |
++----+-------------+---------------+---------+----------+----------+------------+
+|  1 |           1 |             1 |       1 |        1 |        1 | 2010-09-09 |
+|  2 |           1 |             2 |       1 |        1 |        2 | 2010-05-05 |
+|  3 |           1 |             3 |       1 |        1 |        1 | 2010-05-05 |
+|  4 |           2 |             4 |       2 |        1 |        3 | 2010-05-06 |
+|  5 |           2 |             3 |       2 |        1 |        1 | 2010-05-06 |
+|  6 |           3 |             2 |       1 |        2 |        4 | 2010-09-09 |
+|  7 |           3 |             5 |       1 |        2 |        4 | 2010-05-05 |
+|  8 |           4 |             3 |       3 |        1 |        4 | 2010-12-18 |
+|  9 |           4 |             3 |       3 |        1 |        1 | 2010-05-06 |
++----+-------------+---------------+---------+----------+----------+------------+
+9 rows in set (0.0009 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > update prestamo where id = 8 set id_asignatura = 1;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'where id = 8 set id_asignatura = 1' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > update prestamo set id_asignatura = 1 where id = 8;
+Query OK, 1 row affected (0.0104 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > update prestamo set id_libro = 1 where id = 6;
+Query OK, 1 row affected (0.0093 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show tables;
++--------------------+
+| Tables_in_tbd_exa1 |
++--------------------+
+| asignatura         |
+| aula               |
+| colegio            |
+| curso              |
+| editorial          |
+| libro              |
+| prestamo           |
+| profesor           |
++--------------------+
+8 rows in set (0.0025 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc asignatura;
++--------+-------------+------+-----+---------+----------------+
+| Field  | Type        | Null | Key | Default | Extra          |
++--------+-------------+------+-----+---------+----------------+
+| id     | int         | NO   | PRI | NULL    | auto_increment |
+| nombre | varchar(50) | YES  |     | NULL    |                |
++--------+-------------+------+-----+---------+----------------+
+2 rows in set (0.0233 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc aula;
++------------+-------------+------+-----+---------+----------------+
+| Field      | Type        | Null | Key | Default | Extra          |
++------------+-------------+------+-----+---------+----------------+
+| id         | int         | NO   | PRI | NULL    | auto_increment |
+| nombre     | varchar(30) | YES  |     | NULL    |                |
+| id_colegio | int         | NO   |     | NULL    |                |
++------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0022 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc colegio;
++--------+-------------+------+-----+---------+----------------+
+| Field  | Type        | Null | Key | Default | Extra          |
++--------+-------------+------+-----+---------+----------------+
+| id     | int         | NO   | PRI | NULL    | auto_increment |
+| nombre | varchar(50) | YES  |     | NULL    |                |
++--------+-------------+------+-----+---------+----------------+
+2 rows in set (0.0027 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc curso;
++-------+------+------+-----+---------+----------------+
+| Field | Type | Null | Key | Default | Extra          |
++-------+------+------+-----+---------+----------------+
+| id    | int  | NO   | PRI | NULL    | auto_increment |
+| grado | int  | NO   |     | NULL    |                |
++-------+------+------+-----+---------+----------------+
+2 rows in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc editorial;
++--------+-------------+------+-----+---------+----------------+
+| Field  | Type        | Null | Key | Default | Extra          |
++--------+-------------+------+-----+---------+----------------+
+| id     | int         | NO   | PRI | NULL    | auto_increment |
+| nombre | varchar(50) | YES  |     | NULL    |                |
++--------+-------------+------+-----+---------+----------------+
+2 rows in set (0.0020 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc libro;
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| id           | int         | NO   | PRI | NULL    | auto_increment |
+| nombre       | varchar(50) | NO   |     | NULL    |                |
+| id_editorial | int         | NO   |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0020 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc profesor;
++--------+-------------+------+-----+---------+----------------+
+| Field  | Type        | Null | Key | Default | Extra          |
++--------+-------------+------+-----+---------+----------------+
+| id     | int         | NO   | PRI | NULL    | auto_increment |
+| nombre | varchar(50) | YES  |     | NULL    |                |
++--------+-------------+------+-----+---------+----------------+
+2 rows in set (0.0020 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc prestamo;
++---------------+------+------+-----+---------+----------------+
+| Field         | Type | Null | Key | Default | Extra          |
++---------------+------+------+-----+---------+----------------+
+| id            | int  | NO   | PRI | NULL    | auto_increment |
+| id_profesor   | int  | NO   |     | NULL    |                |
+| id_asignatura | int  | NO   |     | NULL    |                |
+| id_aula       | int  | NO   |     | NULL    |                |
+| id_curso      | int  | NO   |     | NULL    |                |
+| id_libro      | int  | NO   |     | NULL    |                |
+| fecha         | date | NO   |     | NULL    |                |
++---------------+------+------+-----+---------+----------------+
+7 rows in set (0.0025 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create asignatura;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'asignatura' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table asignatura;
++------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table      | Create Table                                                                                                                                                                                                  |
++------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| asignatura | CREATE TABLE `asignatura` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table aula;
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                         |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| aula  | CREATE TABLE `aula` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(30) DEFAULT NULL,
+  `id_colegio` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table colegio;
++---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                                               |
++---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| colegio | CREATE TABLE `colegio` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table curso;
++-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                |
++-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| curso | CREATE TABLE `curso` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `grado` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table colegio;
++---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                                               |
++---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| colegio | CREATE TABLE `colegio` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++---------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table editorial;
++-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table     | Create Table                                                                                                                                                                                                 |
++-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| editorial | CREATE TABLE `editorial` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table libro;
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table | Create Table                                                                                                                                                                                                                        |
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| libro | CREATE TABLE `libro` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) NOT NULL,
+  `id_editorial` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++-------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table profesor;
++----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                |
++----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| profesor | CREATE TABLE `profesor` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0009 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > show create table prestamo;
++----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                   |
++----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| prestamo | CREATE TABLE `prestamo` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `id_profesor` int NOT NULL,
+  `id_asignatura` int NOT NULL,
+  `id_aula` int NOT NULL,
+  `id_curso` int NOT NULL,
+  `id_libro` int NOT NULL,
+  `fecha` date NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.0012 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from asignatura;
++----+-----------------------------------------+
+| id | nombre                                  |
++----+-----------------------------------------+
+|  1 | Pensamiento Lógico                      |
+|  2 | Escritura                               |
+|  3 | Pensamiento numérico                    |
+|  4 | Pensamiento espacial, temporal y causal |
+|  5 | Ingles                                  |
++----+-----------------------------------------+
+5 rows in set (0.0009 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from aula;
++----+--------+------------+
+| id | nombre | id_colegio |
++----+--------+------------+
+|  1 | 1.A01  |          1 |
+|  2 | 1.B01  |          1 |
+|  3 | 2.B01  |          2 |
++----+--------+------------+
+3 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from colegio;
++----+---------------+
+| id | nombre        |
++----+---------------+
+|  1 | C.P Cervantes |
+|  2 | C.P Quevedo   |
+|  3 | C.P Cervantes |
+|  4 | C.P Quevedo   |
++----+---------------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from curso;
++----+-------+
+| id | grado |
++----+-------+
+|  1 |     1 |
+|  2 |     2 |
++----+-------+
+2 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from editorial;
++----+----------------+
+| id | nombre         |
++----+----------------+
+|  1 | Graó           |
+|  2 | Técnicas Rubio |
+|  3 | Prentice Hall  |
+|  4 | Temas de Hoy   |
++----+----------------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from libro;
++----+---------------------------------------------+--------------+
+| id | nombre                                      | id_editorial |
++----+---------------------------------------------+--------------+
+|  1 | Aprender y enseñar en educacion infantil    |            1 |
+|  2 | Preescolar Rubio.N56                        |            2 |
+|  3 | Educacion Infantil N9                       |            3 |
+|  4 | Saber educar: guía para padres y profesores |            4 |
++----+---------------------------------------------+--------------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from profesor;
++----+------------------+
+| id | nombre           |
++----+------------------+
+|  1 | Juan Pérez       |
+|  2 | Alicia García    |
+|  3 | Andrés Fernández |
+|  4 | Juan Méndez      |
++----+------------------+
+4 rows in set (0.0008 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from prestamo;
++----+-------------+---------------+---------+----------+----------+------------+
+| id | id_profesor | id_asignatura | id_aula | id_curso | id_libro | fecha      |
++----+-------------+---------------+---------+----------+----------+------------+
+|  1 |           1 |             1 |       1 |        1 |        1 | 2010-09-09 |
+|  2 |           1 |             2 |       1 |        1 |        2 | 2010-05-05 |
+|  3 |           1 |             3 |       1 |        1 |        1 | 2010-05-05 |
+|  4 |           2 |             4 |       2 |        1 |        3 | 2010-05-06 |
+|  5 |           2 |             3 |       2 |        1 |        1 | 2010-05-06 |
+|  6 |           3 |             2 |       1 |        2 |        1 | 2010-09-09 |
+|  7 |           3 |             5 |       1 |        2 |        4 | 2010-05-05 |
+|  8 |           4 |             1 |       3 |        1 |        4 | 2010-12-18 |
+|  9 |           4 |             3 |       3 |        1 |        1 | 2010-05-06 |
++----+-------------+---------------+---------+----------+----------+------------+
+9 rows in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL >
